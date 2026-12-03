@@ -51,10 +51,6 @@ document.addEventListener("submit", async (event) => {
     } catch (error) {
         console.error("EmailJS error:", error);
 
-        alert(
-            "Sorry, your message could not be sent. Please try again."
-        );
-
     } finally {
         button.disabled = false;
         button.textContent = originalText;
