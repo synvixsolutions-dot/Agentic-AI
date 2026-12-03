@@ -307,36 +307,16 @@ if (contactForm) {
     });
 
 
-contactForm.addEventListener("submit", async event => {
+contactForm.addEventListener("submit", event => {
+
     event.preventDefault();
 
-    if (!checker.checkAll()) return;
+    // Validate the form before allowing EmailJS to process it.
+    if (!checker.checkAll()) {
+        event.stopPropagation();
+    }
 
-    const submitButton = contactForm.querySelector(
-        'button[type="submit"]'
-    );
-
-    const originalButtonText = submitButton.innerHTML;
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
-
-    try {
-        const formData = new FormData(contactForm);
-
-        const response = await fetch("/api/contact", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: formData.get("name"),
-                email: formData.get("email"),
-                topic: formData.get("topic"),
-                message: formData.get("message"),
-                website: formData.get("website") || ""
-            })
-        });
+});
 
         const result = await response.json();
 
