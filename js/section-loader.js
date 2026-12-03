@@ -7,14 +7,14 @@
   "use strict";
   const sectionFiles = {
     about: "about.html",
-    events: "events.html",
     projects: "projects.html",
     blog: "blog.html",
     join: "join.html",
     faq: "faq.html",
     contact: "contact.html"
-  };
-  const pageLinks = ["about", "events", "projects", "blog", "join", "faq", "contact"];
+};
+
+const pageLinks = ["about", "projects", "blog", "join", "faq", "contact"];
 
   async function loadSection(name, filePath) {
     const container = document.querySelector(`[data-section-content="${name}"]`);

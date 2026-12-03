@@ -387,18 +387,7 @@ document.querySelectorAll(".club-newsletter-form").forEach((form) => {
   });
 });
 
-// Contact preview behavior
-const combinedContactForm = document.querySelector("#contactForm");
-if (combinedContactForm) {
-  combinedContactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!combinedContactForm.checkValidity()) return combinedContactForm.reportValidity();
-    const button = combinedContactForm.querySelector('button[type="submit"]');
-    button.textContent = "Message Sent ✓";
-    button.disabled = true;
-    combinedContactForm.reset();
-  });
-}
+
 
 
 // Blog filters
@@ -437,20 +426,6 @@ document.querySelectorAll(".club-newsletter-form").forEach((form) => {
     });
 });
 
-// Contact form preview interaction
-const clubContactForm = document.querySelector("#contactForm");
-if (clubContactForm) {
-    clubContactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (!clubContactForm.checkValidity()) {
-            clubContactForm.reportValidity();
-            return;
-        }
-        const button = clubContactForm.querySelector('button[type="submit"]');
-        button.textContent = "Message Sent ✓";
-        button.disabled = true;
-        clubContactForm.reset();
-    });
 }
 
 
