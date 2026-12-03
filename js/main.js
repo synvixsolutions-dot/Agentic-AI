@@ -306,31 +306,56 @@ if (contactForm) {
 
     });
 
-    contactForm.addEventListener("submit", event => {
 
-        /* Stop the browser from refreshing the page. */
-        event.preventDefault();
+contactForm.addEventListener("submit", event => {
 
-        if (!checker.checkAll()) return;
+    event.preventDefault();
 
-        /*
-            TEMPORARY UI RESPONSE.
-            Later this will be replaced with an API request.
-        */
+    // Validate the form before allowing EmailJS to process it.
+    if (!checker.checkAll()) {
+        event.stopPropagation();
+    }
+
+});
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            throw new Error(
+                result.error || "Unable to send your message."
+            );
+        }
 
         const firstName = checker.valueOf("name").split(/\s+/)[0];
 
         $("[data-success-name]", success).textContent = firstName;
-        $("[data-success-email]", success).textContent = checker.valueOf("email");
+        $("[data-success-email]", success).textContent =
+            checker.valueOf("email");
+
         $("[data-success-topic]", success).textContent =
             topicReplies[checker.valueOf("topic")] || "";
 
         contactForm.hidden = true;
         success.hidden = false;
         success.focus({ preventScroll: true });
-        success.scrollIntoView({ behavior: "smooth", block: "start" });
+        success.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
 
-    });
+    } catch (error) {
+        console.error("Contact form error:", error);
+
+        alert(
+            "Sorry, your message could not be sent. Please try again."
+        );
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+    }
+});
+
 
     /* "Send another message" brings the form back, empty. */
 
